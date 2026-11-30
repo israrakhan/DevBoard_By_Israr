@@ -1,0 +1,29 @@
+name: GO Linter
+on:
+    workflow_dispatch:
+
+jobs:
+    code-format:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                go: ['1.22','1.23','1.24']
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v6
+
+            - name: Set up Go
+              uses: actions/setup-go@v4
+              with:
+                  go-version: ${{ matrix.go }}
+                  go-version-file: ./backend/go.mod
+                  cache-dependency-path: ./backend/go.sum
+
+            - name : Run GO Fornatter
+              run: go fmt 
+              working-directory: ./backend
+
+            - name: Run GO vet
+              run: go vet
+              working-directory: ./backend
