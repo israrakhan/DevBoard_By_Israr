@@ -6,7 +6,7 @@ name: Continious-Integration
 on:
   push:
     branches:
-    - advance
+    - main
 
 jobs:
   frontend:
