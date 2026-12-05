@@ -1,0 +1,13 @@
+# Goal : To Run End to end DevSecOps CI/CD Pipeline for Devboard Project. (Frontend + Backend)
+
+name: DevSecOps-CI
+
+on:
+    push:
+        branches:
+            - main
+jobs:
+    # Code  Stage (With shift left approach )
+    code-quality:
+        uses: ./.github/workflows/code-quality.yml
+

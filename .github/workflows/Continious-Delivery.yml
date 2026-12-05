@@ -4,6 +4,7 @@
 name: Continious-Delivery
 on:
     workflow_call:
+    workflow_dispatch:
 #   workflow_run:
 #     workflows: ["Continious-Integration"]
 #     types:
