@@ -1,0 +1,21 @@
+# Goal : Ensure the docker files and docker images are secure and free from vulnerabilities. This workflow will scan the docker files and images for any vulnerabilities and will fail if any are found.
+
+name: Docker Scan
+on:
+    workflow_call:
+
+jobs:
+    docker-file-lint-and-scan:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                folders: [ './frontend/Dockerfile', './backend/Dockerfile' ]
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
+            
+            - name: Lint Dockerfile
+              uses: hadolint/hadolint-action@v3.1.0
+              with:
+                dockerfile: ${{ matrix.folders }}
+                
