@@ -14,3 +14,7 @@ jobs:
     # Secret Scanning Stage (With shift left approach )    
     Secret-Scanning:
         uses: ./.github/workflows/secret-scanning.yml
+
+    # Dependency Scanning Stage (With shift left approach )
+    Dependency-Scanning:
+        uses: ./.github/workflows/dependancy-scan.yml
