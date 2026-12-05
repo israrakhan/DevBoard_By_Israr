@@ -29,14 +29,6 @@ jobs:
               working-directory: backend
             
                     
-            - name: Upload job report To Artifact Storage
-              if: always()
-              uses: actions/upload-artifact@v4
-              with:
-                name: Dependency-Scan-Report
-                path: reports/govulncheck-report.txt
-                retention-days: 5
-
 
             - name: Setup NodeJs
               uses: actions/setup-node@v6
@@ -49,4 +41,11 @@ jobs:
               run: npm audit --prefix frontend
               working-directory: frontend
 
-            
+            - name: Upload job report To Artifact Storage
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                name: Dependency-Scan-Report
+                path: reports/govulncheck-report.txt
+                retention-days: 5
+  
