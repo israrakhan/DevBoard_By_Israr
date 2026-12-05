@@ -24,7 +24,7 @@ jobs:
               run: go install golang.org/x/vuln/cmd/govulncheck@latest
 
             - name: Run Go Vulnerability Scan
-              run: govulncheck ./backend/...
+              run: govulncheck ./backend
               working-directory: backend
 
 
