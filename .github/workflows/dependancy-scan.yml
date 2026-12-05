@@ -38,7 +38,7 @@ jobs:
                 cache-dependency-path: frontend/package-lock.json
             
             - name : Run Dependency Check for NodeJs
-              run: npm audit --prefix frontend
+              run: npm audit
               working-directory: frontend
 
             - name: Upload job report To Artifact Storage
