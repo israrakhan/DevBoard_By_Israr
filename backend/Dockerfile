@@ -2,7 +2,7 @@
 # (No multi-stage yet — slimming the final image comes later in the course.)
 FROM golang:1.22-alpine
 
-WORKDIRrrrr /app
+WORKDIR /app
 
 # Download deps first for better layer caching.
 COPY go.mod go.sum ./
