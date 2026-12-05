@@ -22,3 +22,4 @@ jobs:
     # Docker Scanning Stage (With shift left approach )
     Docker-Scanning:
         uses: ./.github/workflows/Docker-scan.yml
+        secrets: inherit
