@@ -20,7 +20,7 @@
 # ENTRYPOINT ["./devboard-backend"]
 
 
-FROM golang:1.22-alpine AS build
+FROM golang:1.24.13-alpine AS build
 
 WORKDIR /app
 
