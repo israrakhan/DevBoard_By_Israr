@@ -9,7 +9,7 @@ jobs:
         runs-on: ubuntu-latest
         strategy:
             matrix:
-                folders: [ './frontend/Dockerfile', './backend/Dockerfile' ]
+                folders: [ 'frontend', 'backend' ]
         steps:
             - name: Checkout code
               uses: actions/checkout@v7
@@ -26,14 +26,14 @@ jobs:
                    password: ${{ secrets.DOCKERHUB_TOKEN }}
 
             - name: Build Docker Image ${{ matrix.folders }}
-              run: docker build -t ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.folders == './frontend/Dockerfile' && 'frontend' || 'backend' }}:latest -f ${{ matrix.folders }} .
-              working-directory: ${{ matrix.folders == './frontend/Dockerfile' && 'frontend' || 'backend' }}
+              run: docker build -t ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.folders }}:latest .
+              working-directory: ${{ matrix.folders }}
 
 
             - name: Scan Docker Image ${{ matrix.folders }}
               uses: aquasecurity/trivy-action@v0.36.0
               with:
-                image-ref: ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.folders == './frontend/Dockerfile' && 'frontend' || 'backend' }}:latest
+                image-ref: ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.folders }}:latest
                 format: 'table'
                 exit-code: '1'
                 vuln-type: 'os,library'
