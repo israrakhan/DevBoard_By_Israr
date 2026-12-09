@@ -1,0 +1,17 @@
+# Goal: To check whether the code quality is good or not. This workflow will scan the repository for any code quality issues and will fail if any are found.
+name: Sonar Qube Scan
+on:
+    workflow_call:
+jobs:
+    sonar-scanner:
+        runs-on: ubuntu-latest
+        steps:
+        - uses: actions/checkout@v7
+          with:
+            # Disabling shallow clones is recommended for improving the relevancy of reporting
+            fetch-depth: 0
+        - name: SonarQube Scan
+          uses: SonarSource/sonarqube-scan-action@v8.2.0
+          env:
+             SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+             SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

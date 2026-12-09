@@ -23,3 +23,9 @@ jobs:
     Docker-Scanning:
         uses: ./.github/workflows/Docker-scan.yml
         secrets: inherit
+
+    # Sonar Qube Scanning Stage (With shift left approach )
+    sonar_qube-scan:
+        uses: ./.github/workflows/Sonar-scan.yml
+        secrets: inherit
+        
