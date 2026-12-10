@@ -28,4 +28,16 @@ jobs:
     sonar_qube-scan:
         uses: ./.github/workflows/Sonar-scan.yml
         secrets: inherit
+
+    # Code Testing Stage (With shift left approach )
+    code-testing:
+        uses: ./.github/workflows/code-test.yml
+
+    # push the images to docker hub
+    docker-build-and-push:
+        uses: ./.github/workflows/docker-push.yml
+        secrets: inherit
+        needs: [code-quality, Secret-Scanning, Dependency-Scanning, Docker-Scanning, sonar_qube-scan, code-testing]
+        
+
         
