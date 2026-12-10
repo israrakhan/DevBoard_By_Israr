@@ -1,0 +1,1 @@
+# Goal : to ensure my running application is free from OWASP top 10 Issues. This workflow will scan the repository for any OWASP top 10 issues and will fail if any are found.
