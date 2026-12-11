@@ -51,6 +51,6 @@ FROM nginx:alpine AS runtime
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY --from=build --chown=nginx:nginx /app/dist/ /usr/share/nginx/html/
 
-EXPOSE 8080
-USER 101:101
+EXPOSE 80
+# USER 101:101
 ENTRYPOINT ["nginx", "-g", "daemon off;"]
