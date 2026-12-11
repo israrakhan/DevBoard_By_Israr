@@ -20,19 +20,21 @@ jobs:
          - name: Setup NodeJs
            uses: actions/setup-node@v6
            with:
-                node-version: '22'
+                node-version: '20'
                 cache: npm
                 cache-dependency-path: frontend/package-lock.json
 
          - name: Install npm Packages
            working-directory: frontend
            run: npm install --legacy-peer-deps
+           
+         - name: Run test
+           working-directory: frontend
+           run: npm run test
 
          - name: Running Go Test
            run: go test
            working-directory: backend
 
          
-         - name: Run test
-           working-directory: frontend
-           run: npm run test
+         
