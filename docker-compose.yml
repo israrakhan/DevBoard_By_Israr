@@ -60,10 +60,10 @@ services:
       SONAR_JDBC_PASSWORD: "${POSTGRES_PASSWORD}"
       # SONAR_TOKEN: "${SONAR_TOKEN}"
       # SONAR_HOST_URL: "${SONAR_HOST_URL}"
-      depends_on:
-        postgres:
+    depends_on:
+      postgres:
           condition: service_healthy
-      ports:
+    ports:
         - "${SONARQUBE_HOST_PORT}:9000"
 volumes:
   pgdata:
